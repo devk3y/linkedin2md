@@ -1,0 +1,192 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1b1f23;
+  --muted: #5c6670;
+  --line: #e3e6e8;
+  --accent: #0a66c2;
+  --accent-fg: #ffffff;
+  --surface: #f4f6f8;
+  --error: #b42318;
+  --success: #087443;
+  --warning: #8a5a00;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1f23;
+    --fg: #f2f4f6;
+    --muted: #a3adb8;
+    --line: #333a41;
+    --accent: #71b7ff;
+    --accent-fg: #0b1520;
+    --surface: #252b31;
+    --error: #ff9b91;
+    --success: #6cd8a4;
+    --warning: #ffc86b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    14px/1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  width: 380px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  padding: 9px 12px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+.hint,
+.error,
+.success,
+.warning {
+  margin: 0;
+  font-size: 12px;
+}
+
+.hint {
+  color: var(--muted);
+}
+.error {
+  color: var(--error);
+}
+.success {
+  color: var(--success);
+}
+.warning {
+  color: var(--warning);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.identity span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.file-head {
+  align-items: baseline;
+  background: var(--surface);
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 7px 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.file-name {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 12px;
+}
+
+.file-meta {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.preview {
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 11px;
+  margin: 4px 0 0;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.option {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions .primary {
+  flex: 1;
+}
